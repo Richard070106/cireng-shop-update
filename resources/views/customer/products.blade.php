@@ -5,7 +5,7 @@
 <div class="flex justify-between items-center mb-10">
 
 <h1 class="text-4xl font-bold">
-🍢 Katalog Cireng
+    Cireng Terbaik di CirengShop
 </h1>
 
 <form method="GET" action="/products" class="flex gap-3">
@@ -20,67 +20,18 @@ class="bg-white shadow rounded-xl px-5 py-3 w-80"
 
 <button
 type="submit"
-class="bg-red-600 text-white px-6 rounded-xl">
+class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 rounded-xl shadow-sm hover:from-green-600 hover:to-blue-600"
 
 Cari
 
 </button>
+
 
 </form>
 
 </div>
 
 <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-
-@php
-
-$products = [
-
-[
-'name'=>'Cireng Original',
-'price'=>10000,
-'image'=>'images/products/cireng-original.jpg',
-'desc'=>'Gurih, renyah, dan nikmat.'
-],
-
-[
-'name'=>'Cireng Keju',
-'price'=>15000,
-'image'=>'images/products/cireng-keju.jpg',
-'desc'=>'Keju lumer & creamy.'
-],
-
-[
-'name'=>'Cireng Ayam Suwir',
-'price'=>18000,
-'image'=>'images/products/cireng-ayam-suwir.jpg',
-'desc'=>'Isi ayam pedas gurih.'
-],
-
-[
-'name'=>'Cireng Pedas',
-'price'=>12000,
-'image'=>'images/products/cireng-pedas.jpg',
-'desc'=>'Extra pedas bikin nagih.'
-],
-
-[
-'name'=>'Cireng Mozarella',
-'price'=>20000,
-'image'=>'images/products/cireng-mozarella.jpg',
-'desc'=>'Mozarella premium lumer.'
-],
-
-[
-'name'=>'Cireng BBQ',
-'price'=>16000,
-'image'=>'images/products/cireng-bbq.jpg',
-'desc'=>'Rasa BBQ manis gurih.'
-]
-
-];
-
-@endphp
 
 @foreach($products as $item)
 

@@ -1,138 +1,162 @@
 <x-guest-layout>
 
-    <div class="w-full max-w-md mx-auto bg-white rounded-xl shadow-lg p-8">
+    <div class="w-full max-w-md mx-auto bg-white rounded-3xl shadow-xl p-8">
 
-        <div class="text-center mb-6">
+        <!-- LOGO -->
+        <div class="text-center mb-8">
 
-            <img src="{{ asset('images/logo-cireng.png') }}"
-                alt="Cireng Shop"
-                class="w-24 mx-auto mb-3">
+            <img
+                src="{{ asset('images/logo-cireng.png') }}"
+                alt="CirengShop"
+                class="w-28 h-28 mx-auto mb-4 object-contain">
 
-            <h1 class="text-3xl font-bold text-red-600">
-                Cireng Shop
+            <h1 class="text-3xl font-bold text-green-600">
+                🍢 CirengShop
             </h1>
 
-            <p class="text-gray-500">
-                Login Customer
+            <p class="text-gray-500 mt-2">
+                Selamat Datang Kembali
             </p>
 
         </div>
 
+        <!-- SESSION STATUS -->
+        <x-auth-session-status
+            class="mb-4"
+            :status="session('status')" />
+
         <form method="POST" action="{{ route('login') }}">
             @csrf
 
-            <div class="mb-4">
-                <label class="block mb-2 font-medium">
-                    Email
-                </label>
+            <!-- EMAIL -->
+            <div>
+                <x-input-label
+                    for="email"
+                    :value="__('Email')" />
 
-                <input
+                <x-text-input
+                    id="email"
+                    class="block mt-1 w-full"
                     type="email"
                     name="email"
-                    class="w-full rounded-lg border-gray-300"
+                    :value="old('email')"
                     required
-                    autofocus>
+                    autofocus
+                    autocomplete="username" />
+
+                <x-input-error
+                    :messages="$errors->get('email')"
+                    class="mt-2" />
             </div>
 
-            <div class="mb-4">
-                <label class="block mb-2 font-medium">
-                    Password
-                </label>
+            <!-- PASSWORD -->
+            <div class="mt-4">
+
+                <x-input-label
+                    for="password"
+                    :value="__('Password')" />
 
                 <div class="relative">
-                    <input
+
+                    <x-text-input
                         id="password"
+                        class="block mt-1 w-full pr-12"
                         type="password"
                         name="password"
-                        class="w-full rounded-lg border-gray-300 pr-10"
-                        required>
+                        required
+                        autocomplete="current-password" />
 
-                    <span
-                        class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer text-black"
-                        onmousedown="showPassword()"
-                        onmouseup="hidePassword()"
-                        onmouseleave="hidePassword()"
-                        ontouchstart="showPassword()"
-                        ontouchend="hidePassword()">
+                    <button
+                        type="button"
+                        onclick="togglePassword()"
+                        class="absolute right-3 top-4 text-gray-500">
 
-                        <!-- Mata tertutup -->
-                        <svg id="eye-closed"
-                            xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M13.875 18.825A10.05 10.05 0 0112 19c-5.523 0-10-4.477-10-7 0-1.338 1.16-2.95 3.06-4.243M9.88 9.88A3 3 0 0014.12 14.12M6.1 6.1L17.9 17.9M21 21L3 3" />
-                        </svg>
+                        👁️
 
-                        <!-- Mata terbuka -->
-                        <svg id="eye-open"
-                            xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5 hidden"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z" />
-                        </svg>
-
-                    </span>
+                    </button>
 
                 </div>
+
+                <x-input-error
+                    :messages="$errors->get('password')"
+                    class="mt-2" />
+
             </div>
 
-            <div class="mb-4">
-                <label class="flex items-center">
-                    <input type="checkbox" name="remember">
-                    <span class="ml-2">Ingat Saya</span>
+            <!-- REMEMBER -->
+            <div class="block mt-4">
+
+                <label
+                    for="remember_me"
+                    class="inline-flex items-center">
+
+                    <input
+                        id="remember_me"
+                        type="checkbox"
+                        class="rounded border-gray-300 text-green-600 shadow-sm focus:ring-green-500"
+                        name="remember">
+
+                    <span class="ms-2 text-sm text-gray-600">
+                        Remember Me
+                    </span>
+
                 </label>
+
             </div>
 
-            <button
-                type="submit"
-                class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg">
-                Masuk
-            </button>
+            <!-- ACTION -->
+            <div class="flex items-center justify-between mt-6">
 
-            <div class="text-center mt-4">
-                Belum punya akun?
+                @if (Route::has('password.request'))
+                    <a
+                        class="underline text-sm text-gray-600 hover:text-green-600"
+                        href="{{ route('password.request') }}">
+                        Lupa Password?
+                    </a>
+                @endif
 
-                <a href="{{ route('register') }}"
-                   class="text-orange-500 font-semibold">
-                    Daftar
+                <x-primary-button>
+                    Login
+                </x-primary-button>
+
+            </div>
+
+            <!-- REGISTER -->
+            <div class="text-center mt-6">
+
+                <p class="text-gray-600">
+                    Belum punya akun?
+                </p>
+
+                <a
+                    href="{{ route('register') }}"
+                    class="text-green-600 font-semibold hover:text-green-700">
+
+                    Daftar Sekarang
+
                 </a>
+
             </div>
 
         </form>
 
-        <script>
-            function showPassword() {
-                document.getElementById('password').type = 'text';
-
-                document.getElementById('eye-open').classList.remove('hidden');
-                document.getElementById('eye-closed').classList.add('hidden');
-            }
-
-            function hidePassword() {
-                document.getElementById('password').type = 'password';
-
-                document.getElementById('eye-open').classList.add('hidden');
-                document.getElementById('eye-closed').classList.remove('hidden');
-            }
-        </script>
-
     </div>
+
+    <script>
+        function togglePassword()
+        {
+            const password =
+                document.getElementById('password');
+
+            if(password.type === 'password')
+            {
+                password.type = 'text';
+            }
+            else
+            {
+                password.type = 'password';
+            }
+        }
+    </script>
 
 </x-guest-layout>

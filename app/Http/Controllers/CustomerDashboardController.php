@@ -48,10 +48,54 @@ class CustomerDashboardController extends Controller
         )
     );
 }
-    public function products()
-{
-        return view('customer.products');
-}
+    public function products(Request $request)
+    {
+        $search = $request->query('search');
+
+        $products = collect([
+            ['name' => 'Cireng Original',
+                'price' => 10000,
+                'image' => 'images/products/cireng-original.jpg',
+                'desc' => 'Gurih, renyah, dan nikmat.',
+            ],
+            ['name' => 'Cireng Keju',
+                'price' => 15000,
+                'image' => 'images/products/cireng-keju.jpg',
+                'desc' => 'Keju lumer & creamy.',
+            ],
+            ['name' => 'Cireng Ayam Suwir',
+                'price' => 18000,
+                'image' => 'images/products/cireng-ayam-suwir.jpg',
+                'desc' => 'Isi ayam pedas gurih.',
+            ],
+            ['name' => 'Cireng Pedas',
+                'price' => 12000,
+                'image' => 'images/products/cireng-pedas.jpg',
+                'desc' => 'Extra pedas bikin nagih.',
+            ],
+            ['name' => 'Cireng Mozarella',
+                'price' => 20000,
+                'image' => 'images/products/cireng-mozarella.jpg',
+                'desc' => 'Mozarella premium lumer.',
+            ],
+            ['name' => 'Cireng BBQ',
+                'price' => 16000,
+                'image' => 'images/products/cireng-bbq.jpg',
+                'desc' => 'Rasa BBQ manis gurih.',
+            ],
+        ]);
+
+        if ($search) {
+            $products = $products->filter(function ($item) use ($search) {
+                return stripos($item['name'], $search) !== false;
+            })->values();
+        }
+
+        return view('customer.products', [
+            'products' => $products,
+        ]);
+    }
+
     public function checkout($id)
 {
     $cart = Cart::findOrFail($id);
@@ -224,8 +268,25 @@ public function clearWishlist()
 }
     public function profile()
     {
-        return view('customer.profile');
+        $latestOrder = Order::where('user_id', Auth::id())->latest()->first();
+
+        $totalOrder = Order::where('user_id', Auth::id())->count();
+        $totalWishlist = Wishlist::where('user_id', Auth::id())->count();
+        $diproses = Order::where('user_id', Auth::id())
+            ->where('status', 'Diproses')
+            ->count();
+
+        $voucher = 3;
+
+        return view('customer.profile', compact(
+            'latestOrder',
+            'totalOrder',
+            'totalWishlist',
+            'diproses',
+            'voucher'
+        ));
     }
+
 
     public function updateProfile(Request $request)
     {

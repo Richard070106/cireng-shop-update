@@ -28,7 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // Setelah login langsung arahkan ke produk (customer)
+        return redirect()->intended(route('home', absolute: false));
     }
 
     /**

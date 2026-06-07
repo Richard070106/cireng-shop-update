@@ -5,7 +5,7 @@
 <div class="w-72 bg-red-600 text-white p-6">
 
 <h1 class="text-3xl font-bold mb-10">
-🍢 CirengShop
+    🍢 CirengShop
 </h1>
 
 <nav class="space-y-3">
